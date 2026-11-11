@@ -2,6 +2,5 @@ Source: https://github.com/Koolson/Qure (IconSet/Color & Other/QureColor-All.jso
 Author: @Koolson
 
 Usage & Attribution Notice (per upstream repository README):
-1. 本目录中的 13 个国家／地区策略图标源自 Koolson/Qure 项目的彩色主题图标集（IconSet/Color）。
-2. 其中 Indonesia.png 基于上游同系列 Singapore.png 的 144×144 横版圆角矩形旗面规格派生制作，以补齐印尼地区策略图标。
-3. 按上游项目说明，图标仅供个人学习与交流使用，禁止用于商业用途，引用或转载须注明原始出处（https://github.com/Koolson/Qure）。
+1. 本目录中的 17 个国家／地区策略图标源自 Koolson/Qure 项目的彩色主题图标集（IconSet/Color，其中 Indonesia.png 基于 Singapore.png 同规格派生），其余 8 个上游未收录国家旗帜基于 lipis/flag-icons（MIT 许可）按同款 144×144 横版圆角卡片规格渲染补齐。
+2. 按 Koolson/Qure 上游项目说明，源自 Qure 的图标仅供个人学习与交流使用，禁止用于商业用途，引用或转载须注明原始出处（https://github.com/Koolson/Qure）。

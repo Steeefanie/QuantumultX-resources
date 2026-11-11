@@ -36,7 +36,7 @@
 服务规则 → Global → 手动选择某个地区组 → 在该地区内按检测延迟自动选择节点
 ```
 
-`Global` 对应原配置的“全球加速”总组（避免占用 Quantumult X 系统保留名 `PROXY`/`proxy`），使用 `static` 手动选择地区，候选默认列入 **5 个主力地区**（`Hong Kong`、`Taiwan`、`Japan`、`Singapore`、`United States`）及内置 `proxy`、`direct`，其余 8 个地区保留注释备用；默认使用香港，可随时改选。香港保留在首个候选，首次导入后在客户端确认已勾选 `Hong Kong`，实际选中状态以界面为准。各地区组沿用 `url-latency-benchmark`，在筛选出的同地区节点中按检测延迟自动择优，`check-interval=600`、`tolerance=20`。检测时机还受策略活动状态影响，不保证故障瞬间切换，也不保证低延迟节点能访问所有服务。
+`Global` 对应原配置的“全球加速”总组（避免占用 Quantumult X 系统保留名 `PROXY`/`proxy`），使用 `static` 手动选择地区，候选默认列入 **5 个主力地区**（`Hong Kong`、`Taiwan`、`Japan`、`Singapore`、`United States`）及内置 `proxy`、`direct`，其余 20 个地区保留注释备用；默认使用香港，可随时改选。香港保留在首个候选，首次导入后在客户端确认已勾选 `Hong Kong`，实际选中状态以界面为准。各地区组沿用 `url-latency-benchmark`，在筛选出的同地区节点中按检测延迟自动择优，`check-interval=600`、`tolerance=20`。检测时机还受策略活动状态影响，不保证故障瞬间切换，也不保证低延迟节点能访问所有服务。
 
 分流时可选择 `reject`（拒绝）、`direct`（直连）、`Global`（跟随总组当前所选地区），或直接选择 `Hong Kong`、`Japan` 等地区组。直接指定地区的资源独立于 `Global` 的地区选择。各地区在 `[policy]` 中分别定义筛选与测速，再由 `Global` 引用；这种引用形成总组与地区组的关系，配置文件不通过缩进表达层级。
 
@@ -48,17 +48,29 @@
 | `Singapore` | 新加坡、狮城／獅城、Singapore、SG、🇸🇬 | 默认启用 |
 | `United States` | 美国／美國、United States、America、LosAngeles、SanJose、Seattle、New York、US、🇺🇸 | 默认启用 |
 | `South Korea` | 韩国／韓國、首尔／首爾、Korea、Korean、Seoul、KR、🇰🇷 | 注释备用 |
+| `Malaysia` | 马来西亚、大马、吉隆坡、Malaysia、Kuala Lumpur、MY、🇲🇾 | 注释备用 |
+| `Thailand` | 泰国／泰國、曼谷、Thailand、Bangkok、TH、🇹🇭 | 注释备用 |
+| `Vietnam` | 越南、胡志明、河内、Vietnam、Ho Chi Minh、Saigon、Hanoi、VN、🇻🇳 | 注释备用 |
+| `Indonesia` | 印尼、印度尼西亚、Indonesia、Indonesian、Jakarta、ID、🇮🇩 | 注释备用 |
+| `Australia` | 澳大利亚、澳洲、Australia、Sydney、Melbourne、悉尼、墨尔本、AU、🇦🇺 | 注释备用 |
 | `United Kingdom` | 英国／英國、United Kingdom、London、GB／UK、🇬🇧 | 注释备用 |
 | `Germany` | 德国／德國、Germany、Frankfurt、Berlin、法兰克福、柏林、DE、🇩🇪 | 注释备用 |
+| `Netherlands` | 荷兰／荷蘭、阿姆斯特丹、Netherlands、Holland、Amsterdam、NL、🇳🇱 | 注释备用 |
 | `France` | 法国／法國、France、Paris、FR、🇫🇷 | 注释备用 |
+| `Italy` | 意大利、米兰、罗马、Italy、Italian、Milan、Rome、IT、🇮🇹 | 注释备用 |
+| `Spain` | 西班牙、马德里、巴塞罗那、Spain、Spanish、Madrid、Barcelona、ES、🇪🇸 | 注释备用 |
 | `Canada` | 加拿大、Canada、Toronto、Vancouver、CA、🇨🇦 | 注释备用 |
-| `Australia` | 澳大利亚、澳洲、Australia、Sydney、Melbourne、悉尼、墨尔本、AU、🇦🇺 | 注释备用 |
 | `Turkey` | 土耳其、Turkey、Turkish、Türkiye、Istanbul、TR、🇹🇷 | 注释备用 |
-| `Indonesia` | 印尼、印度尼西亚、Indonesia、Indonesian、Jakarta、ID、🇮🇩 | 注释备用 |
+| `Argentina` | 阿根廷、布宜诺斯艾利斯、Argentina、Buenos Aires、AR、🇦🇷 | 注释备用 |
+| `India` | 印度、孟买、新德里、India、Indian、Mumbai、New Delhi、IN、🇮🇳 | 注释备用 |
+| `Brazil` | 巴西、圣保罗、Brazil、Brasil、Sao Paulo、BR、🇧🇷 | 注释备用 |
+| `Chile` | 智利、Chile、Santiago、CL、🇨🇱 | 注释备用 |
+| `Israel` | 以色列、特拉维夫、耶路撒冷、Israel、Tel Aviv、Jerusalem、IL、🇮🇱 | 注释备用 |
+| `South Africa` | 南非、约翰内斯堡、开普敦、South Africa、Johannesburg、Cape Town、ZA、🇿🇦 | 注释备用 |
 
 英文匹配忽略大小写；短代码限制相邻字符，减少落入普通英文单词的情况。规则排除常见流量／到期提示名称，仍无法兼容所有机场命名。本模板按常见的单地区节点名适配，不为假设的多地区中转命名增加额外逻辑。名称分类不验证实际出口 IP、地区解锁或连通性。
 
-默认启用 **港、台、日、新、美 5 个主力地区** 并列入 `Global`；其余 8 个地区保留注释备用，需要时取消对应策略行注释并加入 `Global` 候选即可。
+默认启用 **港、台、日、新、美 5 个主力地区** 并列入 `Global`；其余 20 个地区按“亚太及大洋洲 → 欧美主流区 → 低价解锁与拉美/中东/非洲”排序保留注释备用，需要时取消对应策略行注释并加入 `Global` 候选即可。
 
 ## 多机场筛选
 
