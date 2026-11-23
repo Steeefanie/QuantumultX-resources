@@ -373,6 +373,12 @@
       },
       {
         "kind": "service",
+        "source": "nintendo",
+        "tag": "Nintendo",
+        "policy": "Global"
+      },
+      {
+        "kind": "service",
         "source": "telegram",
         "tag": "Telegram",
         "policy": "Global"

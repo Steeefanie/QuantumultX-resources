@@ -66,7 +66,7 @@ QuantumultX-resources/
 3. **专用服务独立分流**：
    - **YouTube**（[`google-youtube.list`](filter/services/google-youtube.list)）置于 **Google 综合规则**（[`google-without-youtube.list`](filter/collections/google-without-youtube.list)）之前，支持单独指定地区；另提供可选的 [`google-gemini.list`](filter/services/google-gemini.list) 独立子项。
    - **OneDrive** 拆分为网页端（[`microsoft-onedrive-web.list`](filter/custom/microsoft-onedrive-web.list)，走 `Hong Kong`）与同步端（[`microsoft-onedrive-sync.list`](filter/custom/microsoft-onedrive-sync.list)，走 `direct`），置于 **Microsoft** 综合规则之前。
-   - **小红书**（[`xiaohongshu.list`](filter/services/xiaohongshu.list)）默认 `direct`；**Steam、维基百科、Spotify、OpenAI、Anthropic、LinkedIn、Disney、Netflix、Meta、X (Twitter)** 均作为独立分流项默认指向 `Global` 或指定地区组，可随时单独改绑任意地区组。
+   - **小红书**（[`xiaohongshu.list`](filter/services/xiaohongshu.list)）默认 `direct`；**Steam、Nintendo、维基百科、Spotify、OpenAI、Anthropic、LinkedIn、Disney、Netflix、Meta、X (Twitter)** 均作为独立分流项默认指向 `Global` 或指定地区组，可随时单独改绑任意地区组。
 4. **国内与海外兜底合集**：[`domestic.list`](filter/collections/domestic.list)（`direct`）→ [`global.list`](filter/collections/global.list)（`Global`）→ `geoip, cn, direct` → `final, Global`。
 
 ---
